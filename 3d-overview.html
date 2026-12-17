@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NUOVA SISTEMAZIONE · 黄白打通 103组满排 3D 模型 (509.1m²)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-4">
+  <div class="max-w-7xl mx-auto space-y-3">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="min-w-0">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">3D 全打通 · 103组</span>
+          <h1 class="text-sm sm:text-base font-bold truncate">NUOVA SISTEMAZIONE · 黄白打通 Open Space 103 组满排 3D 模型（509.1 m²）</h1>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">黄白隔墙已拆除全打通 (192.97m²) · 北区 2–7 排直通 14.5m · 南区 10 列 + 东南 4 列 · 三门畅通</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+          <button id="mode-63" class="mode-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">103组 · 全局最优 (509.1m²)</button>
+          <button id="mode-44" class="mode-btn px-2.5 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]">对比原 44组 (211.2m²)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="font-semibold text-[var(--muted-foreground)] mr-1">视角预设：</span>
+        <button data-cam="iso" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)] font-medium">等轴测全览</button>
+        <button data-cam="westdoor" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)] font-medium">西侧门口走廊</button>
+        <button data-cam="street" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)] font-medium">临街入口</button>
+        <button data-cam="top" class="cam-btn px-2 py-1 rounded border border-[var(--border)] hover:bg-[var(--accent)] font-medium">正顶俯视</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input id="chk-cutaway" type="checkbox" class="accent-[var(--primary)]" checked />
+          <span>低墙剖切</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input id="chk-ceilings" type="checkbox" class="accent-[var(--primary)]" />
+          <span>层高线框 (3.5/3.2/2.8m)</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input id="chk-racks" type="checkbox" class="accent-[var(--primary)]" checked />
+          <span>显示货架</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-4 gap-3">
+      <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden relative" style="height: 540px;">
+        <canvas id="gl-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+        <div class="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg bg-[var(--background)]/90 border border-[var(--border)] text-xs flex flex-wrap gap-3 pointer-events-none">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#2563eb] inline-block"></span>2000×600×2500 主架 (46组)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0d9488] inline-block"></span>1500/1200 补齐 (57组)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#93c5fd] inline-block"></span>435cm 南向大门门槛</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#fef08a] inline-block"></span>原 TETTOIA 已打通扩区</span>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+        <div class="font-bold text-sm">满排 Open Space BOM</div>
+        <div id="mode-summary" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+          <div class="font-bold text-[var(--primary)]">103 组 · 169.70 延米（+141.1%）</div>
+          <div class="text-[var(--muted-foreground)]">5 层板总面积 509.1 m² · 包络容积 254.6 m³</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
+          <div class="font-semibold">极简三规格采购（200kg 系列）：</div>
+          <div class="flex justify-between"><span>2000 × 600 × 2500</span><strong class="text-[var(--primary)]">46 组</strong></div>
+          <div class="flex justify-between"><span>1500 × 600 × 2500</span><strong class="text-[#0f766e]">31 组</strong></div>
+          <div class="flex justify-between"><span>1200 × 600 × 2500</span><strong class="text-[#0f766e]">26 组</strong></div>
+        </div>
+        <div class="space-y-2 text-[var(--muted-foreground)] leading-relaxed">
+          <div><strong class="text-[var(--foreground)]">• 黄白隔墙已拆除：</strong>原 x=875..905 黑墙与东窗全部打通，库区净地达 192.97 m²。</div>
+          <div><strong class="text-[var(--foreground)]">• 北区直通 14.5m：</strong>2–7 排跨区直连东墙，第 6 排退让东侧 100cm 小门入口。</div>
+          <div><strong class="text-[var(--foreground)]">• 南区 10 列 + 东南 4 列：</strong>1–10 列全部增高 +50cm，背靠第 10 列再扩 11–14 列。</div>
+          <div><strong class="text-[var(--foreground)]">• 厕所与主通道畅通：</strong>左侧 72–75cm 上下贯通，厕所入口 108cm 全无遮挡。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gl-canvas");
+    const gl = canvas.getContext("webgl", { antialias: true });
+    const hasUint = !!gl.getExtension("OES_element_index_uint");
+    const vsSrc = `attribute vec3 aPos,aNorm,aColor;uniform mat4 uMVP;varying vec3 vNorm,vColor;void main(){gl_Position=uMVP*vec4(aPos,1.0);vNorm=aNorm;vColor=aColor;}`;
+    const fsSrc = `precision mediump float;varying vec3 vNorm,vColor;void main(){vec3 N=normalize(vNorm);float l=0.42+0.48*max(dot(N,normalize(vec3(0.45,0.85,0.35))),0.0)+0.18*max(dot(N,normalize(vec3(-0.5,0.4,-0.6))),0.0);gl_FragColor=vec4(vColor*l,1.0);}`;
+    function compile(t, s) { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; }
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vsSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fsSrc));
+    gl.linkProgram(prog); gl.useProgram(prog);
+
+    const aPos = gl.getAttribLocation(prog, "aPos"), aNorm = gl.getAttribLocation(prog, "aNorm"), aColor = gl.getAttribLocation(prog, "aColor"), uMVP = gl.getUniformLocation(prog, "uMVP");
+    const posBuf = gl.createBuffer(), normBuf = gl.createBuffer(), colBuf = gl.createBuffer(), idxBuf = gl.createBuffer();
+
+    const CX = 765, CY = 770;
+    let state = { mode: 63, cutaway: true, ceilings: false, racks: true };
+    let meshIdxCount = 0;
+
+    function buildGeometry() {
+      const pos = [], norm = [], col = [], idx = [];
+      function addBox(x0, y0, z0, dx, dy, dz, rgb) {
+        const ax0 = (x0 - CX) / 100, ax1 = (x0 + dx - CX) / 100, ay0 = z0 / 100, ay1 = (z0 + dz) / 100, az0 = (y0 - CY) / 100, az1 = (y0 + dy - CY) / 100;
+        const faces = [
+          [[ax0, ay1, az1], [ax1, ay1, az1], [ax1, ay1, az0], [ax0, ay1, az0], [0, 1, 0]],
+          [[ax0, ay0, az0], [ax1, ay0, az0], [ax1, ay0, az1], [ax0, ay0, az1], [0, -1, 0]],
+          [[ax1, ay0, az1], [ax1, ay0, az0], [ax1, ay1, az0], [ax1, ay1, az1], [1, 0, 0]],
+          [[ax0, ay0, az0], [ax0, ay0, az1], [ax0, ay1, az1], [ax0, ay1, az0], [-1, 0, 0]],
+          [[ax0, ay0, az1], [ax1, ay0, az1], [ax1, ay1, az1], [ax0, ay1, az1], [0, 0, 1]],
+          [[ax1, ay0, az0], [ax0, ay0, az0], [ax0, ay1, az0], [ax1, ay1, az0], [0, 0, -1]],
+        ];
+        for (const [v0, v1, v2, v3, n] of faces) {
+          const base = pos.length / 3;
+          for (const v of [v0, v1, v2, v3]) { pos.push(v[0], v[1], v[2]); norm.push(n[0], n[1], n[2]); col.push(rgb[0], rgb[1], rgb[2]); }
+          idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+        }
+      }
+      function addArcWall(cx, cy, rIn, rOut, z0, dz, deg0, deg1, steps, rgb) {
+        const y0 = z0 / 100, y1 = (z0 + dz) / 100;
+        for (let i = 0; i < steps; i++) {
+          const a0 = (deg0 + (deg1 - deg0) * i / steps) * Math.PI / 180, a1 = (deg0 + (deg1 - deg0) * (i + 1) / steps) * Math.PI / 180, am = 0.5 * (a0 + a1);
+          const pt = (r, a) => [(cx + r * Math.cos(a) - CX) / 100, (cy + r * Math.sin(a) - CY) / 100];
+          const [i0x, i0z] = pt(rIn, a0), [i1x, i1z] = pt(rIn, a1), [o0x, o0z] = pt(rOut, a0), [o1x, o1z] = pt(rOut, a1);
+          const nx = Math.cos(am), nz = Math.sin(am);
+          for (const [v0, v1, v2, v3, n] of [
+            [[i0x, y1, i0z], [o0x, y1, o0z], [o1x, y1, o1z], [i1x, y1, i1z], [0, 1, 0]],
+            [[o0x, y0, o0z], [o1x, y0, o1z], [o1x, y1, o1z], [o0x, y1, o0z], [nx, 0, nz]],
+            [[i1x, y0, i1z], [i0x, y0, i0z], [i0x, y1, i0z], [i1x, y1, i1z], [-nx, 0, -nz]],
+          ]) {
+            const base = pos.length / 3;
+            for (const v of [v0, v1, v2, v3]) { pos.push(v[0], v[1], v[2]); norm.push(n[0], n[1], n[2]); col.push(rgb[0], rgb[1], rgb[2]); }
+            idx.push(base, base + 1, base + 2, base, base + 2, base + 3);
+          }
+        }
+      }
+
+      // Floors (Continuous Open Space + Consolidated Front Staging Bay)
+      addBox(0, 0, -12, 875, 650, 12, [0.85, 0.88, 0.92]);
+      addBox(875, 45, -12, 30, 605, 12, [0.85, 0.88, 0.92]);
+      addBox(0, 650, -12, 1105, 695, 12, [0.85, 0.88, 0.92]);
+      addBox(0, 1345, -12, 700, 5, 12, [0.85, 0.88, 0.92]);
+      addBox(700, 1345, -12, 405, 25, 12, [0.85, 0.88, 0.92]);
+      addBox(775, 1515, -12, 330, 35, 12, [0.80, 0.89, 0.98]);
+      addBox(905, 65, -12, 585, 440, 12, [0.98, 0.93, 0.72]);
+      addBox(905, 505, -12, 625, 145, 12, [0.98, 0.93, 0.72]);
+      addBox(1105, 650, -12, 425, 340, 12, [0.98, 0.93, 0.72]);
+      addBox(0, 1365, -12, 640, 150, 12, [0.76, 0.95, 0.91]);
+
+      const wallH = state.cutaway ? 140 : 330, wcH = state.cutaway ? 120 : 270;
+      const cWall = [0.28, 0.32, 0.39], cPart = [0.44, 0.49, 0.56];
+      addBox(-30, -30, 0, 495, 30, wallH, cWall);
+      addBox(465, -30, 0, 360, 30, Math.min(wallH, 195), cWall);
+      addBox(825, -30, 0, 80, 30, wallH, cWall);
+      addBox(875, 0, 0, 30, 45, wallH, cWall);
+      addBox(-30, 0, 0, 30, 390, Math.min(wallH, 320), cWall);
+      addBox(-30, 745, 0, 30, 655, Math.min(wallH, 320), cWall);
+      addArcWall(115, 1400, 115, 145, 0, Math.min(wallH, 300), 90, 180, 16, cWall);
+      addBox(115, 1515, 0, 660, 32, Math.min(wallH, 300), cWall);
+      // Central L-pier, columns, and glazed partition removed (Open Space)
+      addBox(0, 1350, 0, 532, 16, wcH, cPart);
+      addBox(240, 1366, 0, 12, 149, wcH, cPart);
+      addBox(522, 1445, 0, 10, 70, wcH, cPart);
+      addBox(1105, 990, 0, 20, 560, Math.min(wallH, 280), cWall);
+      addBox(1105, 980, 0, 425, 20, Math.min(wallH, 300), cWall);
+      addBox(1520, 605, 0, 20, 395, Math.min(wallH, 320), cWall);
+      addBox(1485, 85, 0, 20, 420, Math.min(wallH, 320), cWall);
+      addBox(1485, 495, 0, 65, 15, Math.min(wallH, 320), cWall);
+      for (let i = 0; i < 6; i++) addBox(905 + i * 97.5, 45 + i * 6.5, 0, 98, 20, Math.min(wallH, 320), cWall);
+
+      for (let i = 0; i < 6; i++) addBox(254 + i * 45, 1458, 0, 42, 54, 185, [0.50, 0.57, 0.65]);
+      addBox(5, 1368, 0, 95, 95, 10, [0.96, 0.98, 0.99]);
+      addBox(110, 1460, 0, 40, 50, 42, [0.96, 0.98, 0.99]);
+      addBox(174, 1472, 72, 50, 36, 16, [0.96, 0.98, 0.99]);
+
+      if (state.ceilings) {
+        addBox(0, 0, 350, 875, 12, 8, [0.22, 0.74, 0.97]);
+        addBox(0, 640, 350, 875, 12, 8, [0.22, 0.74, 0.97]);
+        addBox(0, 0, 320, 12, 1350, 8, [0.98, 0.75, 0.14]);
+        addBox(905, 85, 320, 585, 12, 8, [0.98, 0.75, 0.14]);
+        addBox(670, 1505, 280, 435, 12, 8, [0.38, 0.65, 0.98]);
+      }
+
+      if (state.racks) {
+        const cBlue = [0.10, 0.34, 0.85], cTeal = [0.05, 0.55, 0.52], cDeck = [0.92, 0.94, 0.97];
+        function addRack(x, y, w, h, heightCm, levels, isStd) {
+          const p = 5, cPost = isStd ? cBlue : cTeal;
+          for (const px of [x, x + w - p]) for (const py of [y, y + h - p]) addBox(px, py, 0, p, p, heightCm, cPost);
+          const zs = levels === 5 ? [12, 71, 130, 189, 245] : [15, 75, 135, 194];
+          for (const z of zs) {
+            addBox(x + 1, y + 1, z, w - 2, h - 2, 3.5, cDeck);
+            if (w >= h) { addBox(x, y, z - 2, w, 2.5, 5, cPost); addBox(x, y + h - 2.5, z - 2, w, 2.5, 5, cPost); }
+            else { addBox(x, y, z - 2, 2.5, h, 5, cPost); addBox(x + w - 2.5, y, z - 2, 2.5, h, 5, cPost); }
+          }
+        }
+        function addSeq(x0, y0, lens, vert, hCm, lv) {
+          let cx = x0, cy = y0;
+          for (const L of lens) {
+            const w = vert ? 60 : L, h = vert ? L : 60;
+            addRack(cx, cy, w, h, hCm, lv, L === 200);
+            if (vert) cy += L; else cx += L;
+          }
+        }
+
+        if (state.mode === 63) {
+          addSeq(5, 5, [200, 200, 200, 150, 120], false, 250, 5);
+          for (const y of [145, 205, 345, 405]) addSeq(75, y, [200, 200, 200, 150, 150, 150, 120, 120, 120], false, 250, 5);
+          addSeq(75, 545, [200, 200, 200, 200, 150, 150, 150, 120], false, 250, 5);
+          addSeq(75, 605, [200, 200, 200, 200, 200, 150, 150, 150], false, 250, 5);
+          for (const x of [72, 212, 272, 412, 472, 640]) addSeq(x, 745, [200, 200, 200], true, 250, 5);
+          for (const x of [700, 843, 903, 1045]) addSeq(x, 745, [200, 150, 150, 150, 120], true, 250, 5);
+          for (const x of [1105, 1245, 1305, 1465]) addSeq(x, 745, [120, 120], true, 250, 5);
+        } else {
+          addSeq(5, 5, [200, 200, 200, 200], false, 200, 4);
+          addSeq(5, 155, [200, 200, 200, 200], false, 200, 4);
+          addSeq(5, 215, [200, 200, 200, 200], false, 200, 4);
+          addSeq(115, 380, [200, 200, 200], false, 200, 4);
+          addSeq(115, 440, [200, 200, 200], false, 200, 4);
+          addSeq(115, 590, [200, 200, 200], false, 200, 4);
+          addSeq(115, 650, [200, 200], false, 200, 4);
+          addSeq(5, 800, [200, 200], true, 200, 4);
+          addSeq(155, 800, [200, 200], true, 200, 4);
+          addSeq(215, 800, [200, 200], true, 200, 4);
+          addSeq(365, 800, [200, 200], true, 200, 4);
+          addSeq(425, 800, [200, 200], true, 200, 4);
+          addSeq(578, 885, [200], true, 200, 4);
+          addSeq(5, 1288, [200, 200], false, 200, 4);
+          addSeq(672, 890, [200, 200], true, 200, 4);
+          addSeq(828, 890, [200, 200], true, 200, 4);
+          addSeq(888, 890, [200, 200], true, 200, 4);
+          addSeq(1042, 995, [200, 200], true, 200, 4);
+        }
+      }
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norm), gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(col), gl.STATIC_DRAW);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, hasUint ? new Uint32Array(idx) : new Uint16Array(idx), gl.STATIC_DRAW);
+      meshIdxCount = idx.length;
+    }
+
+    let cam = { yaw: -0.62, pitch: 0.68, dist: 23.0, tx: 0, ty: 0.9, tz: 0 };
+    const PRESETS = {
+      iso: { yaw: -0.62, pitch: 0.68, dist: 23.0, tx: 0, ty: 0.9, tz: 0 },
+      westdoor: { yaw: -1.42, pitch: 0.52, dist: 15.0, tx: -3.2, ty: 1.0, tz: -3.0 },
+      street: { yaw: 0.08, pitch: 0.38, dist: 16.5, tx: 1.0, ty: 0.9, tz: 2.5 },
+      top: { yaw: 0.0, pitch: 1.54, dist: 24.5, tx: 0, ty: 0, tz: 0 },
+    };
+
+    function mat4Mul(a, b) { const o = new Float32Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = a[r] * b[c * 4] + a[4 + r] * b[c * 4 + 1] + a[8 + r] * b[c * 4 + 2] + a[12 + r] * b[c * 4 + 3]; return o; }
+    function mat4Persp(f, a, n, fr) { const t = 1 / Math.tan(f / 2), nf = 1 / (n - fr); return new Float32Array([t / a, 0, 0, 0, 0, t, 0, 0, 0, 0, (fr + n) * nf, -1, 0, 0, 2 * fr * n * nf, 0]); }
+    function mat4LookAt(e, c, u) {
+      let zx = e[0] - c[0], zy = e[1] - c[1], zz = e[2] - c[2], zl = Math.hypot(zx, zy, zz); zx /= zl; zy /= zl; zz /= zl;
+      let xx = u[1] * zz - u[2] * zy, xy = u[2] * zx - u[0] * zz, xz = u[0] * zy - u[1] * zx, xl = Math.hypot(xx, xy, xz); xx /= xl; xy /= xl; xz /= xl;
+      let yx = zy * xz - zz * xy, yy = zz * xx - zx * xz, yz = zx * xy - zy * xx;
+      return new Float32Array([xx, yx, zx, 0, xy, yy, zy, 0, xz, yz, zz, 0, -(xx * e[0] + xy * e[1] + xz * e[2]), -(yx * e[0] + yy * e[1] + yz * e[2]), -(zx * e[0] + zy * e[1] + zz * e[2]), 1]);
+    }
+
+    function draw() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2), w = Math.floor(canvas.clientWidth * dpr), h = Math.floor(canvas.clientHeight * dpr);
+      if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      gl.viewport(0, 0, w, h);
+      const isLight = document.documentElement.classList.contains("light");
+      gl.clearColor(isLight ? 0.95 : 0.06, isLight ? 0.97 : 0.09, isLight ? 0.99 : 0.14, 1.0);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      const ex = cam.tx + cam.dist * Math.cos(cam.pitch) * Math.sin(cam.yaw), ey = cam.ty + cam.dist * Math.sin(cam.pitch), ez = cam.tz + cam.dist * Math.cos(cam.pitch) * Math.cos(cam.yaw);
+      gl.uniformMatrix4fv(uMVP, false, mat4Mul(mat4Persp(0.72, w / Math.max(1, h), 0.2, 120), mat4LookAt([ex, ey, ez], [cam.tx, cam.ty, cam.tz], [0, 1, 0])));
+      gl.bindBuffer(gl.ARRAY_BUFFER, posBuf); gl.enableVertexAttribArray(aPos); gl.vertexAttribPointer(aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, normBuf); gl.enableVertexAttribArray(aNorm); gl.vertexAttribPointer(aNorm, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, colBuf); gl.enableVertexAttribArray(aColor); gl.vertexAttribPointer(aColor, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.drawElements(gl.TRIANGLES, meshIdxCount, hasUint ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT, 0);
+    }
+
+    let dragMode = null, lx = 0, ly = 0;
+    canvas.addEventListener("contextmenu", e => e.preventDefault());
+    canvas.addEventListener("mousedown", e => { dragMode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit"; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener("mousemove", e => {
+      if (!dragMode) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly; lx = e.clientX; ly = e.clientY;
+      if (dragMode === "orbit") { cam.yaw -= dx * 0.007; cam.pitch = Math.max(0.12, Math.min(1.54, cam.pitch + dy * 0.007)); }
+      else { const s = cam.dist * 0.0014; cam.tx -= (dx * Math.cos(cam.yaw) + dy * Math.sin(cam.yaw)) * s; cam.tz -= (-dx * Math.sin(cam.yaw) + dy * Math.cos(cam.yaw)) * s; }
+      requestAnimationFrame(draw);
+    });
+    window.addEventListener("mouseup", () => { dragMode = null; });
+    canvas.addEventListener("wheel", e => { e.preventDefault(); cam.dist = Math.max(6, Math.min(45, cam.dist * (e.deltaY > 0 ? 1.1 : 0.9))); requestAnimationFrame(draw); }, { passive: false });
+
+    document.querySelectorAll(".cam-btn").forEach(b => b.addEventListener("click", () => { Object.assign(cam, PRESETS[b.dataset.cam]); requestAnimationFrame(draw); }));
+    function setMode(m) {
+      state.mode = m;
+      document.getElementById("mode-63").className = m === 63 ? "mode-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" : "mode-btn px-2.5 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      document.getElementById("mode-44").className = m === 44 ? "mode-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" : "mode-btn px-2.5 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
+      document.getElementById("mode-summary").innerHTML = m === 63
+        ? '<div class="font-bold text-[var(--primary)]">103 组 · 169.70 延米（+141.1%）</div><div class="text-[var(--muted-foreground)]">5 层板总面积 509.1 m² · 包络容积 254.6 m³</div>'
+        : '<div class="font-bold text-[var(--primary)]">原 44 组 · 88.00 延米（2000mm高）</div><div class="text-[var(--muted-foreground)]">4 层板总面积 211.2 m² · 包络容积 105.6 m³</div>';
+      buildGeometry(); requestAnimationFrame(draw);
+    }
+    document.getElementById("mode-63").onclick = () => setMode(63);
+    document.getElementById("mode-44").onclick = () => setMode(44);
+    document.getElementById("chk-cutaway").onchange = e => { state.cutaway = e.target.checked; buildGeometry(); requestAnimationFrame(draw); };
+    document.getElementById("chk-ceilings").onchange = e => { state.ceilings = e.target.checked; buildGeometry(); requestAnimationFrame(draw); };
+    document.getElementById("chk-racks").onchange = e => { state.racks = e.target.checked; buildGeometry(); requestAnimationFrame(draw); };
+    window.addEventListener("resize", () => requestAnimationFrame(draw));
+    window.addEventListener("themechange", () => requestAnimationFrame(draw));
+
+    buildGeometry(); draw();
+  </script>
+</body>
+</html>
