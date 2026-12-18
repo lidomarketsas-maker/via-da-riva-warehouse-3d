@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NUOVA SISTEMAZIONE · 推倒重构 119组全局最优 3D 模型 (527.4m²)</title>
+  <title>NUOVA SISTEMAZIONE · 355主入口备货 114组 3D 模型 (517.2m²)</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-3 sm:p-4">
@@ -11,14 +11,14 @@
     <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 flex flex-wrap items-center justify-between gap-3">
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">3D 全局最优 · 119组</span>
-          <h1 class="text-sm sm:text-base font-bold truncate">NUOVA SISTEMAZIONE · 推倒重构 Open Space 119 组 3D 模型（527.4 m²）</h1>
+          <span class="px-2 py-0.5 rounded text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">3D · 355主入口 114组</span>
+          <h1 class="text-sm sm:text-base font-bold truncate">NUOVA SISTEMAZIONE · 355 主入口备货 + 435 收回 114 组 3D 模型（517.2 m²）</h1>
         </div>
-        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">1cm精确寻优 (192.97m²) · 东西错位解耦 W14+E14 · 72cm 中轴脊柱纵道 · 净占地率 54.7% · 四门全畅通</p>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">355 西主门留 2.00×3.84m (7.68m²) 备货区 · 原 435 收回改 V1–V3 竖列（留 90cm 通道）· 净占地率 53.6%</p>
       </div>
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
-          <button id="mode-63" class="mode-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">119组 · 全局最优 (527.4m²)</button>
+          <button id="mode-63" class="mode-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">114组 · 355备货最优 (517.2m²)</button>
           <button id="mode-44" class="mode-btn px-2.5 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]">对比原 44组 (211.2m²)</button>
         </div>
       </div>
@@ -52,30 +52,30 @@
       <div class="lg:col-span-3 bg-[var(--card)] border border-[var(--border)] rounded-xl overflow-hidden relative" style="height: 540px;">
         <canvas id="gl-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
         <div class="absolute bottom-3 left-3 px-2.5 py-1.5 rounded-lg bg-[var(--background)]/90 border border-[var(--border)] text-xs flex flex-wrap gap-3 pointer-events-none">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#2563eb] inline-block"></span>2000×600×2500 主架 (30组)</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0d9488] inline-block"></span>1500/1200 补齐 (89组)</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#93c5fd] inline-block"></span>435cm 南向大门门槛</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#2563eb] inline-block"></span>2000×600×2500 主架 (34组)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#0d9488] inline-block"></span>1500/1200 补齐 (80组)</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#93c5fd] inline-block"></span>355cm 主入口备货坪 (2.0×3.84m)</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[#fef08a] inline-block"></span>原 TETTOIA 已打通扩区</span>
         </div>
       </div>
 
       <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
-        <div class="font-bold text-sm">全局最优 Open Space BOM</div>
+        <div class="font-bold text-sm">355 主入口备货 · BOM 汇总</div>
         <div id="mode-summary" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--primary)]">119 组 · 175.80 延米（+149.7%）</div>
-          <div class="text-[var(--muted-foreground)]">5 层板总面积 527.4 m² · 包络容积 263.7 m³</div>
+          <div class="font-bold text-[var(--primary)]">114 组 · 172.40 延米（+144.9%）</div>
+          <div class="text-[var(--muted-foreground)]">5 层板总面积 517.2 m² · 包络容积 258.6 m³</div>
         </div>
         <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1">
           <div class="font-semibold">极简三规格采购（200kg 系列）：</div>
-          <div class="flex justify-between"><span>2000 × 600 × 2500</span><strong class="text-[var(--primary)]">30 组</strong></div>
-          <div class="flex justify-between"><span>1500 × 600 × 2500</span><strong class="text-[#0f766e]">30 组</strong></div>
-          <div class="flex justify-between"><span>1200 × 600 × 2500</span><strong class="text-[#0f766e]">59 组</strong></div>
+          <div class="flex justify-between"><span>2000 × 600 × 2500</span><strong class="text-[var(--primary)]">34 组</strong></div>
+          <div class="flex justify-between"><span>1500 × 600 × 2500</span><strong class="text-[#0f766e]">28 组</strong></div>
+          <div class="flex justify-between"><span>1200 × 600 × 2500</span><strong class="text-[#0f766e]">52 组</strong></div>
         </div>
         <div class="space-y-2 text-[var(--muted-foreground)] leading-relaxed">
-          <div><strong class="text-[var(--foreground)]">• 东西解耦多排 1 层：</strong>中央 72cm 脊柱纵道拆分为 W14+E14，消除东北斜墙下拉，净增 +6.10 m。</div>
-          <div><strong class="text-[var(--foreground)]">• 西区 7.6m 零废边：</strong>W1–W15 共 70 组 103.20 m；W5–W8 在西门内退 75cm，W14 留 120cm 进厕所。</div>
-          <div><strong class="text-[var(--foreground)]">• 东区斜顶+棚屋满铺：</strong>E1–E14 共 49 组 72.60 m；E5–E6 止于 x=1452，东侧 100cm 门全畅通。</div>
-          <div><strong class="text-[var(--foreground)]">• 1cm BFS 全达标：</strong>净占地率 54.7% (105.48/192.97 m²)，所有取货面 ≥72cm 无死角。</div>
+          <div><strong class="text-[var(--foreground)]">• 355 主门 7.68m² 备货坪：</strong>W5–W8 内缩至 x=200，进门即享 2.00×3.84m 整块装卸空间。</div>
+          <div><strong class="text-[var(--foreground)]">• 原 435 改竖列反超：</strong>V1–V3 三组纵列共 14.90 m，保留 90cm×80cm 次入口通道。</div>
+          <div><strong class="text-[var(--foreground)]">• 东西解耦 + 东门畅通：</strong>E1–E9 共 59.10 m，E5–E6 止于 x=1452 给东侧小门留 78cm。</div>
+          <div><strong class="text-[var(--foreground)]">• 1cm BFS 全达标：</strong>净占地率 53.6% (103.44/192.97 m²)，较旧 103 组方案再增 +2.70 m。</div>
         </div>
       </div>
     </div>
@@ -206,7 +206,7 @@
 
         if (state.mode === 63) {
           for (const y of [0, 132, 192, 324]) addSeq(0, y, [200, 200, 120, 120, 120], false, 250, 5);
-          for (const y of [384, 516, 576, 708]) addSeq(75, y, [200, 120, 120, 120, 120], false, 250, 5);
+          for (const y of [384, 516, 576, 708]) addSeq(200, y, [200, 120, 120, 120], false, 250, 5);
           for (const y of [768, 900, 960, 1092, 1152]) addSeq(0, y, [200, 200, 120, 120, 120], false, 250, 5);
           addSeq(0, 1284, [200, 200, 120], false, 250, 5);
           addSeq(640, 1284, [120], false, 250, 5);
@@ -215,7 +215,9 @@
           for (const y of [85, 217, 277, 409]) addSeq(832, y, [200, 150, 150, 150], false, 250, 5);
           for (const y of [469, 601]) addSeq(832, y, [200, 150, 150, 120], false, 250, 5);
           for (const y of [661, 793, 853]) addSeq(832, y, [150, 150, 150, 120, 120], false, 250, 5);
-          for (const y of [985, 1117, 1177, 1309, 1369]) addSeq(832, y, [150, 120], false, 250, 5);
+          addSeq(832, 985, [200, 200, 120], true, 250, 5);
+          addSeq(892, 985, [150, 150, 150], true, 250, 5);
+          addSeq(1042, 985, [200, 200, 120], true, 250, 5);
         } else {
           addSeq(5, 5, [200, 200, 200, 200], false, 200, 4);
           addSeq(5, 155, [200, 200, 200, 200], false, 200, 4);
@@ -297,7 +299,7 @@
       document.getElementById("mode-63").className = m === 63 ? "mode-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" : "mode-btn px-2.5 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
       document.getElementById("mode-44").className = m === 44 ? "mode-btn px-2.5 py-1 rounded-md font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]" : "mode-btn px-2.5 py-1 rounded-md font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)]";
       document.getElementById("mode-summary").innerHTML = m === 63
-        ? '<div class="font-bold text-[var(--primary)]">119 组 · 175.80 延米（+149.7%）</div><div class="text-[var(--muted-foreground)]">5 层板总面积 527.4 m² · 包络容积 263.7 m³</div>'
+        ? '<div class="font-bold text-[var(--primary)]">114 组 · 172.40 延米（+144.9%）</div><div class="text-[var(--muted-foreground)]">5 层板总面积 517.2 m² · 包络容积 258.6 m³</div>'
         : '<div class="font-bold text-[var(--primary)]">原 44 组 · 88.00 延米（2000mm高）</div><div class="text-[var(--muted-foreground)]">4 层板总面积 211.2 m² · 包络容积 105.6 m³</div>';
       buildGeometry(); requestAnimationFrame(draw);
     }

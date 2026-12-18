@@ -93,8 +93,8 @@ def build_glb():
     g("floor_deposito").add_box(875, 45, -12, 30, 605, 12)
     g("floor_deposito").add_box(0, 650, -12, 1105, 695, 12)
     g("floor_deposito").add_box(0, 1345, -12, 700, 5, 12)
-    g("floor_deposito").add_box(700, 1345, -12, 405, 25, 12)
-    g("floor_carico").add_box(775, 1515, -12, 330, 35, 12)
+    g("floor_deposito").add_box(640, 1345, -12, 465, 170, 12)
+    g("floor_carico").add_box(-35, 384, -11.6, 235, 384, 12)  # 355cm Main Entry 2.00x3.84m staging pad
     g("floor_tettoia").add_box(905, 65, -12, 585, 440, 12)
     g("floor_tettoia").add_box(905, 505, -12, 625, 145, 12)
     g("floor_tettoia").add_box(1105, 650, -12, 425, 340, 12)
@@ -166,10 +166,12 @@ def build_glb():
     rf.add_box(880, 505, 316, 650, 485, 8)
     led = g("ceiling_led")
     for ly in (96, 288, 480, 672, 864, 1056, 1248):
-        led.add_box(100, ly - 5, 298, 630, 10, 5)
+        led.add_box(220, ly - 5, 298, 510, 10, 5)
     for ly in (181, 373, 565, 757, 949):
         led.add_box(860, ly - 5, 298, 590, 10, 5)
-    led.add_box(791, 96, 298, 10, 1340, 5)
+    led.add_box(791, 96, 298, 10, 1250, 5)
+    led.add_box(992, 985, 276, 10, 480, 5)
+    led.add_box(95, 430, 298, 12, 290, 5)     # Main 355cm staging lighting bar
 
     # 3. 3D Sanitary & Locker Fixtures in WC / SPOGLIATOIO
     lk = g("locker_slate")
@@ -181,7 +183,7 @@ def build_glb():
     fx.add_box(110, 1460, 0, 40, 50, 42)       # WC
     fx.add_box(174, 1472, 72, 50, 36, 16)      # washbasin
 
-    # 4. 119 Mixed-Size 600mm-deep x 2500mm-tall (5-tier) Shelving Units (175.80m linear Global Optimum)
+    # 4. 114 Mixed-Size 600mm-deep x 2500mm-tall (5-tier) Shelving Units (172.40m linear, 355 Main Staging)
     rb = g("rack_blue")
     rd = g("rack_deck_white")
     rt = g("rack_teal")
@@ -217,26 +219,29 @@ def build_glb():
         else:
             add_col(x0, y0, sum(lengths), 60, "rack")
 
-    # WEST BLOCK W1-W15 (70 units, 103.20m): 14 decoupled rows along x=0..760 + 1 south wall bay
+    # WEST BLOCK W1-W15 (66 units, 98.40m): 355cm West Main Staging (2.00m x 3.84m) at x=0..200, y=384..768
     for y in (0, 132, 192, 324):
         add_3d_seq(0, y, [200, 200, 120, 120, 120])
     for y in (384, 516, 576, 708):
-        add_3d_seq(75, y, [200, 120, 120, 120, 120])
+        add_3d_seq(200, y, [200, 120, 120, 120])
     for y in (768, 900, 960, 1092, 1152):
         add_3d_seq(0, y, [200, 200, 120, 120, 120])
     add_3d_seq(0, 1284, [200, 200, 120])
     add_3d_seq(640, 1284, [120])
     add_3d_seq(640, 1455, [120])
 
-    # EAST BLOCK E1-E14 (49 units, 72.60m): 14 decoupled rows along x=832..1482/1522 + Zona Carico
+    # EAST BLOCK E1-E9 (39 units, 59.10m): TETTOIA + North-East
     for y in (85, 217, 277, 409):
         add_3d_seq(832, y, [200, 150, 150, 150])
     for y in (469, 601):
         add_3d_seq(832, y, [200, 150, 150, 120])
     for y in (661, 793, 853):
         add_3d_seq(832, y, [150, 150, 150, 120, 120])
-    for y in (985, 1117, 1177, 1309, 1369):
-        add_3d_seq(832, y, [150, 120])
+
+    # RECLAIMED SOUTH 435 ZONE V1-V3 (9 units, 14.90m): 3 vertical columns + 90cm secondary door corridor
+    add_3d_seq(832, 985, [200, 200, 120], vertical=True)
+    add_3d_seq(892, 985, [150, 150, 150], vertical=True)
+    add_3d_seq(1042, 985, [200, 200, 120], vertical=True)
 
     def wp(name, x_cm, y_cm, eye_m, yaw, pitch=-0.04):
         return {
@@ -249,13 +254,13 @@ def build_glb():
         }
 
     waypoints = [
-        wp("🚗 435cm 南门中轴主道", 796, 1650, 1.65, 0.0, -0.04),
-        wp("🚪 西侧 355cm 大门", -120, 565, 1.65, -1.57, -0.04),
-        wp("📐 中央72cm脊柱纵道", 796, 950, 1.65, 0.0, -0.05),
-        wp("📦 西侧7.6m拣货通道", 380, 480, 1.65, -1.57, -0.04),
+        wp("🚪 355主入口备货区 (2×3.84m)", -120, 576, 1.65, -1.57, -0.04),
+        wp("📦 备货坪正对西区横道", 100, 480, 1.65, -1.57, -0.04),
+        wp("📐 中央72cm脊柱纵道", 796, 750, 1.65, 0.0, -0.05),
         wp("🟨 东侧斜顶棚屋区", 1150, 373, 1.65, -1.57, -0.05),
         wp("➡️ 东门 100cm 通道口", 1620, 555, 1.65, 1.57, -0.04),
-        wp("🚿 卫浴/更衣室走廊", 580, 1310, 1.65, 3.14, -0.06),
+        wp("📐 原435收回南向纵道 (90cm)", 997, 1300, 1.65, 0.0, -0.05),
+        wp("🚿 卫浴/更衣室走廊 (120cm)", 580, 1310, 1.65, 3.14, -0.06),
     ]
 
     # Material definitions (linear RGBA, roughness, metallic)
