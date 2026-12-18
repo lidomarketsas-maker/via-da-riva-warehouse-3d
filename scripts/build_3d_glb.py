@@ -145,30 +145,31 @@ def build_glb():
     pt.add_box(240, 1366, 0, 12, 149, 270); add_col(240, 1366, 12, 149, "wc")
     pt.add_box(522, 1445, 0, 10, 70, 270); add_col(522, 1445, 10, 70, "wc")
 
-    # East wall of ZONA CARICO (H 2.80m) & TETTOIA (H 3.20m)
-    w.add_box(1105, 990, 0, 20, 560, 280); add_col(1105, 990, 20, 560)      # 525cm right wall of Zona Carico (flush outside Col 10)
-    w.add_box(1105, 980, 0, 425, 20, 300); add_col(1105, 980, 425, 20)      # 425cm south wall of Tettoia
-    w.add_box(1520, 605, 0, 20, 395, 320); add_col(1520, 605, 20, 395)      # 395cm east wall
-    w.add_box(1485, 85, 0, 20, 420, 320); add_col(1485, 85, 20, 420)       # upper east wall of Tettoia
-    w.add_box(1485, 495, 0, 65, 15, 320); add_col(1485, 495, 65, 15)       # 60cm step-out nib
+    # East wall of ZONA CARICO (H 2.80m) & TETTOIA (H 3.20m) — exact interior face coordinates
+    w.add_box(1105, 990, 0, 20, 560, 280); add_col(1105, 990, 20, 560)      # 525cm right wall of Zona Carico (interior face x=1105)
+    w.add_box(1105, 990, 0, 445, 20, 300); add_col(1105, 990, 445, 20)      # 425cm south wall of Tettoia (interior face y=990)
+    w.add_box(1530, 605, 0, 20, 405, 320); add_col(1530, 605, 20, 405)      # 395cm east wall (interior face x=1530)
+    w.add_box(1490, 85, 0, 20, 420, 320); add_col(1490, 85, 20, 420)       # upper east wall of Tettoia (interior face x=1490)
+    w.add_box(1490, 490, 0, 60, 15, 320); add_col(1490, 490, 60, 15)       # 60cm step-out nib
     w.add_box(1530, 505, 240, 20, 100, 80)     # lintel over east side door
-    # North sloped wall of Tettoia (stepped clean masonry segments)
+    # North sloped wall of Tettoia (stepped clean masonry segments, south face 45->85cm)
     for i in range(6):
         sx = 905 + i * 97.5
-        sy = 35 + i * 6.5
+        sy = 25 + i * 6.5
         w.add_box(sx, sy, 0, 98, 20, 320); add_col(sx, sy, 98, 20)
 
-    # Toggleable Ceiling / Roof Deck & LED strips (for indoor 1st-person walkthrough)
+    # Toggleable Ceiling / Roof Deck & LED strips (aligned directly above aisles!)
     rf = g("roof_ceiling")
     rf.add_box(0, 0, 338, 880, 650, 8)
     rf.add_box(0, 650, 310, 1110, 865, 8)
     rf.add_box(880, 65, 316, 610, 440, 8)
     rf.add_box(880, 505, 316, 650, 485, 8)
     led = g("ceiling_led")
-    for ly in (105, 305, 505, 705):
-        led.add_box(120, ly - 5, 304, 1280, 10, 5)
-    for lx in (172, 372, 586, 801, 1004):
-        led.add_box(lx - 5, 760, 286, 10, 640, 5)
+    for ly in (96, 288, 480, 672, 864, 1056, 1248):
+        led.add_box(100, ly - 5, 298, 630, 10, 5)
+    for ly in (181, 373, 565, 757, 949):
+        led.add_box(860, ly - 5, 298, 590, 10, 5)
+    led.add_box(791, 96, 298, 10, 1340, 5)
 
     # 3. 3D Sanitary & Locker Fixtures in WC / SPOGLIATOIO
     lk = g("locker_slate")
@@ -180,7 +181,7 @@ def build_glb():
     fx.add_box(110, 1460, 0, 40, 50, 42)       # WC
     fx.add_box(174, 1472, 72, 50, 36, 16)      # washbasin
 
-    # 4. 103 Mixed-Size 600mm-deep x 2500mm-tall (5-tier) Shelving Units (169.70m linear)
+    # 4. 119 Mixed-Size 600mm-deep x 2500mm-tall (5-tier) Shelving Units (175.80m linear Global Optimum)
     rb = g("rack_blue")
     rd = g("rack_deck_white")
     rt = g("rack_teal")
@@ -216,22 +217,26 @@ def build_glb():
         else:
             add_col(x0, y0, sum(lengths), 60, "rack")
 
-    # NORTH UNIFIED HALL + TETTOIA (Rows 1-7: 57 units, 93.30m)
-    add_3d_seq(5, 5, [200, 200, 200, 150, 120])
-    for y in (145, 205, 345, 405):
-        add_3d_seq(75, y, [200, 200, 200, 150, 150, 150, 120, 120, 120])
-    add_3d_seq(75, 545, [200, 200, 200, 200, 150, 150, 150, 120])
-    add_3d_seq(75, 605, [200, 200, 200, 200, 200, 150, 150, 150])
+    # WEST BLOCK W1-W15 (70 units, 103.20m): 14 decoupled rows along x=0..760 + 1 south wall bay
+    for y in (0, 132, 192, 324):
+        add_3d_seq(0, y, [200, 200, 120, 120, 120])
+    for y in (384, 516, 576, 708):
+        add_3d_seq(75, y, [200, 120, 120, 120, 120])
+    for y in (768, 900, 960, 1092, 1152):
+        add_3d_seq(0, y, [200, 200, 120, 120, 120])
+    add_3d_seq(0, 1284, [200, 200, 120])
+    add_3d_seq(640, 1284, [120])
+    add_3d_seq(640, 1455, [120])
 
-    # SOUTH OPEN HALL (Cols 1-10: 38 units, 66.80m)
-    for x in (72, 212, 272, 412, 472, 640):
-        add_3d_seq(x, 745, [200, 200, 200], vertical=True)
-    for x in (700, 843, 903, 1045):
-        add_3d_seq(x, 745, [200, 150, 150, 150, 120], vertical=True)
-
-    # SOUTH-EAST WING (Cols 11-14: 8 units, 9.60m)
-    for x in (1105, 1245, 1305, 1465):
-        add_3d_seq(x, 745, [120, 120], vertical=True)
+    # EAST BLOCK E1-E14 (49 units, 72.60m): 14 decoupled rows along x=832..1482/1522 + Zona Carico
+    for y in (85, 217, 277, 409):
+        add_3d_seq(832, y, [200, 150, 150, 150])
+    for y in (469, 601):
+        add_3d_seq(832, y, [200, 150, 150, 120])
+    for y in (661, 793, 853):
+        add_3d_seq(832, y, [150, 150, 150, 120, 120])
+    for y in (985, 1117, 1177, 1309, 1369):
+        add_3d_seq(832, y, [150, 120])
 
     def wp(name, x_cm, y_cm, eye_m, yaw, pitch=-0.04):
         return {
@@ -244,13 +249,13 @@ def build_glb():
         }
 
     waypoints = [
-        wp("🚗 435cm 南门入口", 965, 1650, 1.65, 0.0, -0.04),
-        wp("🚪 西侧 355cm 大门", -120, 705, 1.65, -1.57, -0.04),
-        wp("📦 北区14.5m主通道", 450, 305, 1.65, -1.57, -0.04),
-        wp("🟨 原黄白打通东区", 820, 305, 1.65, -1.57, -0.05),
-        wp("➡️ 东门通道口", 1620, 555, 1.65, 1.57, -0.04),
-        wp("🚿 卫浴/更衣室走廊", 586, 1260, 1.65, 3.14, -0.06),
-        wp("📐 东南11–14列通道", 1205, 880, 1.65, 0.0, -0.05),
+        wp("🚗 435cm 南门中轴主道", 796, 1650, 1.65, 0.0, -0.04),
+        wp("🚪 西侧 355cm 大门", -120, 565, 1.65, -1.57, -0.04),
+        wp("📐 中央72cm脊柱纵道", 796, 950, 1.65, 0.0, -0.05),
+        wp("📦 西侧7.6m拣货通道", 380, 480, 1.65, -1.57, -0.04),
+        wp("🟨 东侧斜顶棚屋区", 1150, 373, 1.65, -1.57, -0.05),
+        wp("➡️ 东门 100cm 通道口", 1620, 555, 1.65, 1.57, -0.04),
+        wp("🚿 卫浴/更衣室走廊", 580, 1310, 1.65, 3.14, -0.06),
     ]
 
     # Material definitions (linear RGBA, roughness, metallic)

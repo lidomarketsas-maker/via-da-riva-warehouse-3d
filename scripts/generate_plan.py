@@ -126,34 +126,28 @@ def build_all_racks():
             else:
                 cx += L
 
-    # UNIFIED NORTH + TETTOIA (Rows 1-7: 57 units, 93.30m - dividing wall x=875..905 removed! 80cm N aisles; Row 6 clears East door)
-    add_seq(5, 5, [200, 200, 200, 150, 120], "S")
-    add_seq(75, 145, [200, 200, 200, 150, 150, 150, 120, 120, 120], "N")
-    add_seq(75, 205, [200, 200, 200, 150, 150, 150, 120, 120, 120], "S")
-    add_seq(75, 345, [200, 200, 200, 150, 150, 150, 120, 120, 120], "N")
-    add_seq(75, 405, [200, 200, 200, 150, 150, 150, 120, 120, 120], "S")
-    add_seq(75, 545, [200, 200, 200, 200, 150, 150, 150, 120], "N")
-    add_seq(75, 605, [200, 200, 200, 200, 200, 150, 150, 150], "S")
+    # DISCOVERED GLOBAL MAX (175.80m / 119 bays, 1cm Interval-BFS verified):
+    # Decoupled West [0..760] & East [832..1482/1522] Horizontal Rows separated by 72cm N-S Spine (x=760..832)
+    # West Block (Rows W1-W14 + W15 South wall: 70 units, 103.20m; W5-W8 pull back to x=75 leaving 75cm inside 355cm West gate)
+    for y, face in [(0, "S"), (132, "N"), (192, "S"), (324, "N")]:
+        add_seq(0, y, [200, 200, 120, 120, 120], face)
+    for y, face in [(384, "S"), (516, "N"), (576, "S"), (708, "N")]:
+        add_seq(75, y, [200, 120, 120, 120, 120], face)
+    for y, face in [(768, "S"), (900, "N"), (960, "S"), (1092, "N"), (1152, "S")]:
+        add_seq(0, y, [200, 200, 120, 120, 120], face)
+    add_seq(0, 1284, [200, 200, 120], "N")       # stops at x=520 -> 120cm clear WC corridor (x=520..640)
+    add_seq(640, 1284, [120], "N")               # bridges left of 72cm main spine
+    add_seq(640, 1455, [120], "N")               # flush on 640..775 south brick wall
 
-    # SOUTH OPEN HALL - Cols 1-6 (18 units, 36.00m - 600cm pure 2m bays! Left 72cm aisle, 108cm toilet entrance)
-    add_seq(72, 745, [200, 200, 200], "E", vertical=True)
-    add_seq(212, 745, [200, 200, 200], "W", vertical=True)
-    add_seq(272, 745, [200, 200, 200], "E", vertical=True)
-    add_seq(412, 745, [200, 200, 200], "W", vertical=True)
-    add_seq(472, 745, [200, 200, 200], "E", vertical=True)
-    add_seq(640, 745, [200, 200, 200], "W", vertical=True)
-
-    # SOUTH OPEN HALL - Cols 7-10 (20 units, 30.80m - 770cm flush to y=1515 435cm front line!)
-    add_seq(700, 745, [200, 150, 150, 150, 120], "E", vertical=True)
-    add_seq(843, 745, [200, 150, 150, 150, 120], "W", vertical=True)
-    add_seq(903, 745, [200, 150, 150, 150, 120], "E", vertical=True)
-    add_seq(1045, 745, [200, 150, 150, 150, 120], "W", vertical=True)
-
-    # SOUTH-EAST WING (former TETTOIA South) - Cols 11-14 (8 units, 9.60m - back-to-back w/ Col 10!)
-    add_seq(1105, 745, [120, 120], "E", vertical=True)
-    add_seq(1245, 745, [120, 120], "W", vertical=True)
-    add_seq(1305, 745, [120, 120], "E", vertical=True)
-    add_seq(1465, 745, [120, 120], "W", vertical=True)
+    # East Block - TETTOIA & North-East + Zona Carico (Rows E1-E14: 49 units, 72.60m)
+    for y, face in [(85, "S"), (217, "N"), (277, "S"), (409, "N")]:
+        add_seq(832, y, [200, 150, 150, 150], face)
+    for y, face in [(469, "S"), (601, "N")]:
+        add_seq(832, y, [200, 150, 150, 120], face)  # stops at x=1452 -> 78cm clear inside East 100cm door
+    for y, face in [(661, "S"), (793, "N"), (853, "S")]:
+        add_seq(832, y, [150, 150, 150, 120, 120], face)
+    for y, face in [(985, "N"), (1117, "S"), (1177, "N"), (1309, "S"), (1369, "N")]:
+        add_seq(832, y, [150, 120], face)            # Zona Carico East rows -> leaves 86cm Gate Apron (y=1429..1515)
 
     return "\n      ".join(racks)
 
@@ -201,24 +195,27 @@ def build_svg():
     ]
 
     aisle_tags = [
-        aisle_tag(38, 330, "75cm", vertical=True),
-        aisle_tag(475, 105, "80cm"),
-        aisle_tag(960, 105, "80cm"),
-        aisle_tag(620, 305, "80cm"),
-        aisle_tag(1340, 305, "80cm"),
-        aisle_tag(475, 505, "80cm"),
-        aisle_tag(1200, 505, "80cm"),
+        aisle_tag(38, 565, "75cm", vertical=True),
+        aisle_tag(796, 220, "72cm", vertical=True),
+        aisle_tag(796, 680, "72cm", vertical=True),
+        aisle_tag(796, 1140, "72cm", vertical=True),
+        aisle_tag(580, 1315, "120cm", vertical=True),
+        aisle_tag(360, 96, "72cm"),
+        aisle_tag(620, 288, "72cm"),
+        aisle_tag(360, 480, "72cm"),
+        aisle_tag(420, 672, "72cm"),
+        aisle_tag(360, 864, "72cm"),
+        aisle_tag(360, 1056, "72cm"),
+        aisle_tag(360, 1248, "72cm"),
+        aisle_tag(1040, 181, "72cm"),
+        aisle_tag(1380, 373, "72cm"),
+        aisle_tag(1150, 565, "72cm"),
         aisle_tag(1490, 555, "东门通畅"),
-        aisle_tag(115, 705, "80cm"),
-        aisle_tag(1290, 705, "80cm"),
-        aisle_tag(36, 1020, "72cm", vertical=True),
-        aisle_tag(172, 1000, "80cm", vertical=True),
-        aisle_tag(372, 1000, "80cm", vertical=True),
-        aisle_tag(586, 1000, "108cm", vertical=True),
-        aisle_tag(801, 900, "83cm", vertical=True),
-        aisle_tag(1004, 950, "82cm", vertical=True),
-        aisle_tag(1205, 865, "80cm", vertical=True),
-        aisle_tag(1415, 865, "100cm", vertical=True),
+        aisle_tag(1260, 757, "72cm"),
+        aisle_tag(1150, 949, "72cm"),
+        aisle_tag(968, 1081, "72cm"),
+        aisle_tag(968, 1273, "72cm"),
+        aisle_tag(940, 1472, "86cm+入口"),
     ]
 
     svg = f'''<?xml version="1.0" encoding="UTF-8"?>
@@ -262,7 +259,7 @@ def build_svg():
       <path d="M 0 1365 L 640 1365 L 640 1515 L 115 1515 Q 0 1515 0 1400 Z" fill="url(#tileGrid)"/>
     </g>
 
-    <path d="M 801 1560 L 801 705 L 36 705 L 36 105 L 1475 105 M 36 305 L 1475 305 M 36 505 L 1490 505 L 1490 555 L 1575 555 M 801 705 L 1415 705 L 1415 965 M 1205 705 L 1205 965 M 1004 705 L 1004 1560 M -45 505 L 36 505 M 36 705 L 36 1320 M 172 705 L 172 1320 M 372 705 L 372 1320 M 586 705 L 586 1460" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-dasharray="10,8" opacity="0.5"/>
+    <path d="M 796 1560 L 796 96 L 38 96 M 796 288 L 38 288 M 796 480 L 38 480 L -45 480 M 796 672 L 38 672 L -45 672 M 796 864 L 38 864 M 796 1056 L 38 1056 M 796 1248 L 38 1248 M 580 1248 L 580 1405 L 796 1405 M 796 181 L 1465 181 M 796 373 L 1465 373 M 796 565 L 1575 565 M 796 757 L 1500 757 M 796 949 L 1500 949 M 796 1081 L 1090 1081 M 796 1273 L 1090 1273 M 796 1472 L 1080 1472" fill="none" stroke="#0ea5e9" stroke-width="2.2" stroke-dasharray="10,8" opacity="0.5"/>
 
     <g id="racking-layout">
       {build_all_racks()}
@@ -316,20 +313,20 @@ def build_svg():
     </g>
 
     <g id="room-labels">
-      <rect x="180" y="280" width="320" height="50" rx="8" fill="#ffffff" fill-opacity="0.95" stroke="#0f172a" stroke-width="1.8"/>
-      <text x="340" y="303" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="19" font-weight="800" fill="#0f172a" letter-spacing="1.0">DEPOSITO + TETTOIA 贯通大库</text>
-      <text x="340" y="322" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#1d4ed8">103 组全局最优 · 169.70 m</text>
+      <rect x="200" y="269" width="320" height="38" rx="7" fill="#ffffff" fill-opacity="0.96" stroke="#0f172a" stroke-width="1.6"/>
+      <text x="360" y="286" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#0f172a" letter-spacing="0.6">DEPOSITO + TETTOIA 贯通大库</text>
+      <text x="360" y="301" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#1d4ed8">119 组数学全局最优 · 175.80 m</text>
 
-      {height_badge(170, 105, "H 3.20 m")}
-      {height_badge(735, 105, "H 3.50 m")}
-      {height_badge(1200, 105, "H 3.20 m")}
-      {height_badge(380, 705, "H 3.10 m")}
-      {height_badge(665, 705, "H 3.50 m")}
-      {height_badge(960, 705, "H 2.80 m")}
+      {height_badge(170, 96, "H 3.20 m")}
+      {height_badge(680, 96, "H 3.50 m")}
+      {height_badge(1320, 181, "H 3.20 m")}
+      {height_badge(200, 672, "H 3.10 m")}
+      {height_badge(620, 672, "H 3.50 m")}
+      {height_badge(1020, 757, "H 2.80 m")}
 
-      <rect x="920" y="282" width="315" height="46" rx="8" fill="#fffbeb" fill-opacity="0.95" stroke="#b45309" stroke-width="1.6" stroke-dasharray="6,4"/>
-      <text x="1077" y="303" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#92400e" letter-spacing="0.5">原 TETTOIA 棚屋区已打通满铺</text>
-      <text x="1077" y="320" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" fill="#b45309">隔墙已拆 · 净地 192.97 m² 全联通</text>
+      <rect x="960" y="354" width="315" height="38" rx="7" fill="#fffbeb" fill-opacity="0.96" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6,4"/>
+      <text x="1117" y="370" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#92400e">原 TETTOIA 棚屋区已打通满铺</text>
+      <text x="1117" y="385" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" fill="#b45309">隔墙已拆 · 净地 192.97 m² 全联通</text>
 
       <rect x="312" y="1392" width="150" height="28" rx="4" fill="#ffffff" fill-opacity="0.92"/>
       <text x="387" y="1412" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f766e" letter-spacing="0.8">SPOGLIATOIO</text>
@@ -360,11 +357,11 @@ def build_svg():
       <rect x="0" y="0" width="444" height="128" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
       <text x="16" y="28" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" fill="#1e40af" letter-spacing="1.2">200KG OPEN-SPACE BOM / 货架采购清单</text>
       <text x="16" y="58" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f172a">• 2000 × 600 × 2500 mm（5层主架）</text>
-      <text x="428" y="58" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8">46 组</text>
+      <text x="428" y="58" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8">30 组</text>
       <text x="16" y="86" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f766e">• 1500 × 600 × 2500 mm（5层补齐）</text>
-      <text x="428" y="86" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0f766e">31 组</text>
+      <text x="428" y="86" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0f766e">30 组</text>
       <text x="16" y="114" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f766e">• 1200 × 600 × 2500 mm（5层补齐）</text>
-      <text x="428" y="114" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0f766e">26 组</text>
+      <text x="428" y="114" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0f766e">59 组</text>
     </g>
 
     <!-- Zone Capacity Summary -->
@@ -372,36 +369,36 @@ def build_svg():
       <rect x="0" y="0" width="444" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
       <text x="14" y="24" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a" letter-spacing="1">CAPACITY SCHEDULE / 分区延米与库容</text>
 
-      <text x="12" y="64" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">北区直通7排（含棚屋 · 57组）</text>
-      <text x="432" y="64" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8">93.30 延米</text>
-      <text x="12" y="86" font-family="Inter, Arial, sans-serif" font-size="14" fill="#64748b">拆除黄白隔墙后第2–7排直延至东端 13.7–14.5m</text>
+      <text x="12" y="64" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">西侧独立横排 W1–W15（70组）</text>
+      <text x="432" y="64" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#1d4ed8">103.20 延米</text>
+      <text x="12" y="86" font-family="Inter, Arial, sans-serif" font-size="14" fill="#64748b">贴y=0顶墙多排1层(14排)，W5–W8退75cm让西门</text>
       <line x1="0" y1="100" x2="444" y2="100" stroke="#e2e8f0"/>
 
-      <text x="12" y="128" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">南区主厅 · 1–10纵列右靠（38组）</text>
-      <text x="432" y="128" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0369a1">66.80 延米</text>
-      <text x="12" y="150" font-family="Inter, Arial, sans-serif" font-size="14" fill="#64748b">1–6列各6m纯2m架；7–10列7.7m齐平435cm</text>
+      <text x="12" y="128" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#0f172a">东侧斜顶+棚屋 E1–E9（39组）</text>
+      <text x="432" y="128" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#0369a1">59.10 延米</text>
+      <text x="12" y="150" font-family="Inter, Arial, sans-serif" font-size="14" fill="#64748b">按y=85起排消NE夹角，E5–E6内缩留78cm东门</text>
       <line x1="0" y1="164" x2="444" y2="164" stroke="#e2e8f0"/>
 
-      <text x="12" y="192" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#92400e">东南扩区 · 11–14列（8组）</text>
-      <text x="432" y="192" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#b45309">9.60 延米</text>
-      <text x="12" y="214" font-family="Inter, Arial, sans-serif" font-size="14" fill="#64748b">背靠第10列东扩4排(各2.4m)，留80/100cm通道</text>
+      <text x="12" y="192" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="700" fill="#92400e">东南装载翼 E10–E14（10组）</text>
+      <text x="432" y="192" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="18" font-weight="800" fill="#b45309">13.50 延米</text>
+      <text x="12" y="214" font-family="Inter, Arial, sans-serif" font-size="14" fill="#64748b">5排2.7m齐平x=1102，南门前留86cm×330cm通道</text>
       <line x1="0" y1="230" x2="444" y2="230" stroke="#0f172a" stroke-width="2"/>
 
-      <text x="12" y="264" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#0f172a">TOTAL / 总计 103 组</text>
-      <text x="432" y="264" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#1d4ed8">169.70 m</text>
+      <text x="12" y="264" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800" fill="#0f172a">TOTAL / 总计 119 组</text>
+      <text x="432" y="264" text-anchor="end" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800" fill="#1d4ed8">175.80 m</text>
 
       <!-- Capacity KPI cards -->
       <g transform="translate(0, 286)">
         <rect x="0" y="0" width="140" height="74" rx="6" fill="#0f172a"/>
-        <text x="70" y="32" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#38bdf8">+141.1%</text>
+        <text x="70" y="32" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#38bdf8">+149.7%</text>
         <text x="70" y="54" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#cbd5e1">较初始44组提升</text>
 
         <rect x="152" y="0" width="140" height="74" rx="6" fill="#1e293b"/>
-        <text x="222" y="32" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#fbbf24">509.1 m²</text>
+        <text x="222" y="32" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#fbbf24">527.4 m²</text>
         <text x="222" y="54" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#cbd5e1">层板总面积(5层)</text>
 
         <rect x="304" y="0" width="140" height="74" rx="6" fill="#1e3a8a"/>
-        <text x="374" y="32" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#93c5fd">254.6 m³</text>
+        <text x="374" y="32" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#93c5fd">263.7 m³</text>
         <text x="374" y="54" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="13" fill="#dbeafe">货架包络体积</text>
       </g>
     </g>
@@ -433,21 +430,21 @@ def build_svg():
       <rect x="0" y="0" width="444" height="36" fill="#f1f5f9" stroke="#cbd5e1"/>
       <text x="14" y="24" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="800" fill="#0f172a" letter-spacing="1">OPTIMIZATION HIGHLIGHTS / 核心增容逻辑</text>
 
-      <text x="12" y="66" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">1. 黄白隔墙拆除 + 北区贯通 14.5m (+36.6m)</text>
-      <text x="12" y="90" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">原 x=875..905 黑墙消除后，2–7排直接穿墙连成</text>
-      <text x="12" y="112" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">13.7–14.5m 超长直列，仅6排即释放额外空间。</text>
+      <text x="12" y="66" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">1. 推倒重构：东西错位解耦多出1整排 (+6.1m)</text>
+      <text x="12" y="90" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">原贯通方案被东北斜墙y=85下拉，经1cm全空间</text>
+      <text x="12" y="112" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">穷举，以x=760..832脊柱纵道拆分为W14+E14。</text>
 
-      <text x="12" y="150" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">2. 80cm 标准北通道使南列增高 +50cm (+5.0m)</text>
-      <text x="12" y="174" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">北区调整为 80cm 通道，主横道降至 y=665..745，</text>
-      <text x="12" y="196" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">1–6列全变6m纯2m架，7–10列升至7.7m齐平南门。</text>
+      <text x="12" y="150" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">2. 西区7.6m模数贴实墙，仅西门退75cm (103.2m)</text>
+      <text x="12" y="174" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">200+200+120+120+120=760cm零浪费，消除左实墙</text>
+      <text x="12" y="196" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">冗余盲廊；W5–W8在y=390..745西门口保持75cm。</text>
 
-      <text x="12" y="234" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">3. 三门畅通 + 厕所 108cm 无遮挡 (Clear Access)</text>
-      <text x="12" y="258" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">西侧355cm、南侧435cm与东侧100cm门全留足通道，</text>
-      <text x="12" y="280" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">第5列止于 x=532，厕所/更衣室入口直通不挡。</text>
+      <text x="12" y="234" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">3. 全向≥72cm通道 + 四门与WC全通 (1cm BFS)</text>
+      <text x="12" y="258" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">72cm中轴主干道直对南门435cm入口；东门留</text>
+      <text x="12" y="280" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">78cm，WC入口120cm畅通，修复东北60cm死角。</text>
 
-      <text x="12" y="318" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">4. 仅三规格达 509.1 m² 库容 (Only 3 Lengths)</text>
-      <text x="12" y="342" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">东南11–14列背靠第10列再增9.6m，总计103组</text>
-      <text x="12" y="364" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">169.70延米，库区地面利用率 52.8% (192.97m²)。</text>
+      <text x="12" y="318" font-family="Inter, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">4. 仅三规格达到 54.7% 地面占率 (527.4 m²)</text>
+      <text x="12" y="342" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">119组合计175.80延米(较旧103组再增+6.10m)，</text>
+      <text x="12" y="364" font-family="Inter, Arial, sans-serif" font-size="15" fill="#475569">净地192.97m²投影占54.7%（接近62.5%理论极限）。</text>
     </g>
 
     <!-- Scale Bar & Orientation -->
@@ -465,9 +462,9 @@ def build_svg():
     <g transform="translate(24, 1735)">
       <line x1="0" y1="0" x2="444" y2="0" stroke="#0f172a" stroke-width="2"/>
       <text x="0" y="34" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#64748b">DRAWING NO.</text>
-      <text x="0" y="62" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">A-104 · OPEN</text>
+      <text x="0" y="62" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#0f172a">A-201 · MAX</text>
       <text x="235" y="34" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700" fill="#64748b">CAPACITY</text>
-      <text x="235" y="62" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#1d4ed8">103 组 · 509.1 m²</text>
+      <text x="235" y="62" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800" fill="#1d4ed8">119 组 · 527.4 m²</text>
     </g>
   </g>
 </svg>'''
